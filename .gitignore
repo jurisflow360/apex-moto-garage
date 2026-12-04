@@ -1,0 +1,19 @@
+# Python / FastAPI
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite3
+.pytest_cache/
+.env
+
+# Node / Vite / React
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+.wrangler/
+
+# OS / Editors
+.DS_Store
+Thumbs.db

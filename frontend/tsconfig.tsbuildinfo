@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/reactbits/blurtext.tsx","./src/components/reactbits/countup.tsx","./src/components/reactbits/marqueeloop.tsx","./src/components/reactbits/spotlightcard.tsx","./src/components/reactbits/tiltedcard.tsx","./src/config/siteconfig.ts","./src/services/api.ts"],"version":"5.9.3"}
