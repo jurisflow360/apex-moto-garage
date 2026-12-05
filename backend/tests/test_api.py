@@ -36,6 +36,15 @@ def test_catalog_filter_and_search(tmp_path: Path) -> None:
     assert motos.status_code == 200
     assert any("Avelloz" in m["name"] for m in motos.json())
 
+    search = client.get("/api/catalog", params={"q": "AZ125"})
+    assert search.status_code == 200
+    assert len(search.json()) >= 1
+    assert any("AZ125" in item["compatibility"] for item in search.json())
+
+    services = client.get("/api/services")
+    assert services.status_code == 200
+    assert len(services.json()) >= 4
+
 
 def test_create_lead_requires_lgpd_and_valid_phone(tmp_path: Path) -> None:
     client = _make_client(tmp_path)
@@ -53,6 +62,19 @@ def test_create_lead_requires_lgpd_and_valid_phone(tmp_path: Path) -> None:
     )
     assert bad_consent.status_code == 422
 
+    bad_phone = client.post(
+        "/api/leads",
+        json={
+            "customer_name": "Carlos Silva",
+            "whatsapp": "123",
+            "interest_type": "Revisão / Oficina",
+            "moto_model": "Avelloz AZ125",
+            "notes": "Troca de óleo",
+            "lgpd_consent": True,
+        },
+    )
+    assert bad_phone.status_code == 422
+
     ok = client.post(
         "/api/leads",
         json={
@@ -65,6 +87,7 @@ def test_create_lead_requires_lgpd_and_valid_phone(tmp_path: Path) -> None:
         },
     )
     assert ok.status_code == 201
+    assert ok.headers.get("Cache-Control") == "no-store"
     data = ok.json()
     assert data["masked_whatsapp"].endswith("1234")
     assert "*" in data["masked_whatsapp"]

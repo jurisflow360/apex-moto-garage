@@ -85,6 +85,19 @@ export function App() {
     setFormError(null);
     setLeadResult(null);
 
+    const trimmedName = form.customer_name.trim();
+    const phoneDigits = form.whatsapp.replace(/\D/g, '');
+
+    if (trimmedName.length < 2) {
+      setFormError('Informe seu nome completo (mínimo 2 caracteres).');
+      return;
+    }
+
+    if (phoneDigits.length < 10 || phoneDigits.length > 13) {
+      setFormError('Informe um WhatsApp válido com DDD (ex: (81) 99999-0000).');
+      return;
+    }
+
     if (!form.lgpd_consent) {
       setFormError('Marque o consentimento LGPD para prosseguir com seu pedido.');
       return;
@@ -92,7 +105,10 @@ export function App() {
 
     setSubmitting(true);
     try {
-      const result = await submitLead(form);
+      const result = await submitLead({
+        ...form,
+        customer_name: trimmedName,
+      });
       setLeadResult(result);
     } catch (err) {
       setFormError(err instanceof Error ? err.message : 'Erro ao enviar solicitação.');
@@ -139,7 +155,7 @@ export function App() {
           <a
             href={buildWhatsAppUrl('Olá! Vim pelo site e quero um orçamento rápido.')}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="btn btn-primary header-cta"
           >
             <MessageCircle size={18} />
@@ -521,7 +537,7 @@ export function App() {
                   <a
                     href={buildWhatsAppUrl(whatsSummary)}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="btn btn-primary"
                   >
                     <MessageCircle size={18} />

@@ -1,7 +1,7 @@
 """Endpoints para recebimento seguro de solicitações de orçamento e agendamento."""
 
 import logging
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Response, status
 
 from app.database import get_connection, insert_lead
 from app.schemas import LeadCreateIn, LeadOut
@@ -12,8 +12,9 @@ router = APIRouter(prefix="/api", tags=["leads"])
 
 
 @router.post("/leads", response_model=LeadOut, status_code=status.HTTP_201_CREATED)
-def create_lead(payload: LeadCreateIn) -> LeadOut:
+def create_lead(payload: LeadCreateIn, response: Response) -> LeadOut:
     """Registra pedido de orçamento/agendamento com consentimento LGPD obrigatório."""
+    response.headers["Cache-Control"] = "no-store"
     with get_connection() as conn:
         lead_id, created_at = insert_lead(
             conn=conn,
