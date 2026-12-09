@@ -1,11 +1,4 @@
-interface MarqueeLoopProps {
-  items: string[];
-}
-
-/**
- * Faixa contínua horizontal para marcas suportadas (React Bits LogoLoop).
- */
-export function MarqueeLoop({ items }: MarqueeLoopProps) {
+export function MarqueeLoop({ items }) {
   return (
     <div className="rb-marquee" aria-label="Marcas atendidas pela oficina e autopeças">
       <div className="rb-marquee-track">

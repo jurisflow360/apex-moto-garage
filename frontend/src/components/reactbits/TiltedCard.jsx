@@ -1,19 +1,9 @@
-import { useRef, type MouseEvent, type ReactNode } from 'react';
+import { useRef } from 'react';
 
-interface TiltedCardProps {
-  children: ReactNode;
-  className?: string;
-  maxTiltDeg?: number;
-}
+export function TiltedCard({ children, className = '', maxTiltDeg = 6 }) {
+  const ref = useRef(null);
 
-/**
- * Cartão 3D interativo com inclinação suave pelo cursor (React Bits TiltedCard).
- * Em dispositivos touch, permanece plano via CSS media query para não atrapalhar o scroll.
- */
-export function TiltedCard({ children, className = '', maxTiltDeg = 6 }: TiltedCardProps) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  function handleMove(event: MouseEvent<HTMLDivElement>) {
+  function handleMove(event) {
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

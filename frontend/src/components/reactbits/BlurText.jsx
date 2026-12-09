@@ -1,16 +1,6 @@
 import { useEffect, useState } from 'react';
 
-interface BlurTextProps {
-  text: string;
-  className?: string;
-  delayMs?: number;
-}
-
-/**
- * Revelação palavra por palavra inspirada no React Bits BlurText,
- * respeitando prefers-reduced-motion e sem causar layout shift.
- */
-export function BlurText({ text, className = '', delayMs = 65 }: BlurTextProps) {
+export function BlurText({ text, className = '', delayMs = 65 }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {

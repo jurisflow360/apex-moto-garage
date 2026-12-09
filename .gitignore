@@ -15,6 +15,9 @@ frontend/.env.local
 frontend/.cloudflare/
 .wrangler/
 
-# OS / Editors
+# OS / Editors / Docs não pertencentes ao código
 .DS_Store
 Thumbs.db
+*.pdf
+*.zip
+.vscode/

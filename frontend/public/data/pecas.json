@@ -1,0 +1,50 @@
+[
+  {
+    "id": "kit-relacao-125",
+    "name": "Kit Relação Aço 1045 Temperado",
+    "category": "Transmissão",
+    "compatibility": "Avelloz AZ125 / CG / Factor",
+    "price_label": "A partir de R$ 119,90",
+    "in_stock": true
+  },
+  {
+    "id": "oleo-motul-10w40",
+    "name": "Óleo Sintético / Semissintético 10W-40",
+    "category": "Lubrificantes",
+    "compatibility": "Motores 4T 50cc a 300cc",
+    "price_label": "A partir de R$ 48,00",
+    "in_stock": true
+  },
+  {
+    "id": "pastilha-freio-ceramica",
+    "name": "Jogo de Pastilhas & Lonas de Freio",
+    "category": "Freios",
+    "compatibility": "Avelloz, Honda e Yamaha",
+    "price_label": "A partir de R$ 39,90",
+    "in_stock": true
+  },
+  {
+    "id": "bateria-selada-5ah",
+    "name": "Bateria Selada AGM 5Ah / 7Ah",
+    "category": "Elétrica",
+    "compatibility": "AZ1 50cc, Biz, Titan, Fazer",
+    "price_label": "A partir de R$ 149,00",
+    "in_stock": true
+  },
+  {
+    "id": "pneu-sport-90-90-18",
+    "name": "Pneu Traseiro & Dianteiro Sem Câmara",
+    "category": "Pneus",
+    "compatibility": "Aros 14, 17 e 18",
+    "price_label": "A partir de R$ 189,00",
+    "in_stock": true
+  },
+  {
+    "id": "kit-cilindro-pistao",
+    "name": "Kit Cilindro, Pistão e Anéis Original",
+    "category": "Motor",
+    "compatibility": "Linha Avelloz & Baixa Cilindrada",
+    "price_label": "Sob consulta",
+    "in_stock": true
+  }
+]

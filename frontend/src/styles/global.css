@@ -862,10 +862,71 @@ textarea {
   .motos-grid,
   .parts-grid,
   .services-grid,
+  .hub-grid,
   .form-grid {
     grid-template-columns: 1fr;
   }
   .search-box {
     max-width: none;
   }
+}
+
+/* Molten Metal hero layering & multi-page helpers */
+.hero-with-molten {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-molten-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-molten-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 75% 40%, rgba(11, 13, 16, 0.35), rgba(11, 13, 16, 0.86) 72%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.nav-links a.nav-active {
+  color: var(--text-primary);
+  background: rgba(255, 90, 31, 0.16);
+  border: 1px solid rgba(255, 90, 31, 0.35);
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hub-grid .rb-spotlight-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.muted-copy {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin: 0 0 12px;
+}
+
+.loading-box {
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-muted);
 }
