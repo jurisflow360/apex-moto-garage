@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
-import { Bike, Clock, Flame, MapPin, ShieldCheck, Wrench } from 'lucide-react';
+import { Bike, Clock, Flame, MapPin, Wrench } from 'lucide-react';
+import { AnimatedContent } from '../components/reactbits/AnimatedContent';
 import { BlurText } from '../components/reactbits/BlurText';
 import { CountUp } from '../components/reactbits/CountUp';
 import { MarqueeLoop } from '../components/reactbits/MarqueeLoop';
 import MoltenMetal from '../components/reactbits/MoltenMetal';
+import { ShinyText } from '../components/reactbits/ShinyText';
 import { SpotlightCard } from '../components/reactbits/SpotlightCard';
+import { StarBorder } from '../components/reactbits/StarBorder';
 import { SITE_CONFIG } from '../config/siteConfig';
 
 export function HomePage() {
@@ -13,16 +16,16 @@ export function HomePage() {
       <section className="hero-section hero-with-molten">
         <div className="hero-molten-bg" aria-hidden="true">
           <MoltenMetal
-            colors={['#FF3B00', '#FF7A18', '#FFB703']}
-            coreColor="#FFF4DC"
+            colors={['#FF2E00', '#FF6A00', '#FFB703']}
+            coreColor="#FFF6E5"
             colorMode="ember"
-            speed={0.42}
-            scale={3.8}
-            detail={3}
-            glow={1.55}
-            haze={0.8}
-            brightness={1.25}
-            opacity={0.78}
+            speed={0.48}
+            scale={3.6}
+            detail={4}
+            glow={1.8}
+            haze={0.85}
+            brightness={1.38}
+            opacity={0.88}
             mouseInteraction
             flareOnClick
           />
@@ -33,7 +36,7 @@ export function HomePage() {
           <div>
             <span className="eyebrow">
               <Flame size={14} />
-              Peças, Oficina Especializada &amp; Revenda Avelloz
+              <ShinyText text="Peças, Oficina Especializada & Revenda Avelloz" />
             </span>
             <h1 className="hero-title">
               <BlurText text="Sua moto rodando no limite da performance, sem dor de cabeça." />
@@ -43,10 +46,12 @@ export function HomePage() {
               0km com garantia e pós-venda na mesma casa.
             </p>
             <div className="hero-actions">
-              <Link to="/agendamento" className="btn btn-primary">
-                <Wrench size={18} />
-                Agendar Revisão
-              </Link>
+              <StarBorder>
+                <Link to="/agendamento" className="btn btn-primary">
+                  <Wrench size={18} />
+                  Agendar Revisão
+                </Link>
+              </StarBorder>
               <Link to="/avelloz" className="btn btn-secondary">
                 <Bike size={18} />
                 Ver Linha Avelloz
@@ -58,7 +63,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="hero-media">
+          <div className="hero-media hero-media-ember">
             <img src={SITE_CONFIG.heroImage} alt="Oficina especializada e vitrine de moto peças" />
             <div className="hero-caption-bar">
               <span className="status-dot">React Bits • Molten Metal + Axios</span>
@@ -85,24 +90,30 @@ export function HomePage() {
 
       <section className="section">
         <div className="container hub-grid">
-          <SpotlightCard>
-            <span className="mono-pill">01 • Revenda Autorizada</span>
-            <h2 className="moto-name">Linha Avelloz 0km</h2>
-            <p className="muted-copy">Conheça AZ1 50cc, AZ125 Alfa, AZ160 Xtreme e AZ170 Bravo.</p>
-            <Link to="/avelloz" className="btn btn-secondary">Explorar Vitrine</Link>
-          </SpotlightCard>
-          <SpotlightCard>
-            <span className="mono-pill">02 • Estoque Local</span>
-            <h2 className="moto-name">Moto Peças &amp; Óleos</h2>
-            <p className="muted-copy">Filtre por categoria ou compatibilidade em segundos.</p>
-            <Link to="/pecas" className="btn btn-secondary">Consultar Peças</Link>
-          </SpotlightCard>
-          <SpotlightCard>
-            <span className="mono-pill">03 • Bancada Técnica</span>
-            <h2 className="moto-name">Serviços de Oficina</h2>
-            <p className="muted-copy">Revisão geral, elétrica, injeção e troca de óleo express.</p>
-            <Link to="/oficina" className="btn btn-secondary">Ver Serviços</Link>
-          </SpotlightCard>
+          <AnimatedContent delayMs={0}>
+            <SpotlightCard>
+              <span className="mono-pill">01 • Revenda Autorizada</span>
+              <h2 className="moto-name">Linha Avelloz 0km</h2>
+              <p className="muted-copy">Conheça AZ1 50cc, AZ125 Alfa, AZ160 Xtreme e AZ170 Bravo.</p>
+              <Link to="/avelloz" className="btn btn-secondary">Explorar Vitrine</Link>
+            </SpotlightCard>
+          </AnimatedContent>
+          <AnimatedContent delayMs={90}>
+            <SpotlightCard>
+              <span className="mono-pill">02 • Estoque Local</span>
+              <h2 className="moto-name">Moto Peças &amp; Óleos</h2>
+              <p className="muted-copy">Filtre por categoria ou compatibilidade em segundos.</p>
+              <Link to="/pecas" className="btn btn-secondary">Consultar Peças</Link>
+            </SpotlightCard>
+          </AnimatedContent>
+          <AnimatedContent delayMs={180}>
+            <SpotlightCard>
+              <span className="mono-pill">03 • Bancada Técnica</span>
+              <h2 className="moto-name">Serviços de Oficina</h2>
+              <p className="muted-copy">Revisão geral, elétrica, injeção e troca de óleo express.</p>
+              <Link to="/oficina" className="btn btn-secondary">Ver Serviços</Link>
+            </SpotlightCard>
+          </AnimatedContent>
         </div>
       </section>
     </>

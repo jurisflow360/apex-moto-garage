@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
+import { AnimatedContent } from '../components/reactbits/AnimatedContent';
+import { ShinyText } from '../components/reactbits/ShinyText';
 import { TiltedCard } from '../components/reactbits/TiltedCard';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { buscarMotos } from '../services/api';
@@ -48,7 +50,7 @@ export function MotosPage() {
               <img src={SITE_CONFIG.showroomImage} alt="Moto urbana Avelloz em destaque" />
               <div className="showroom-feature-body">
                 <span className="mono-pill" style={{ alignSelf: 'flex-start' }}>
-                  Entrega Técnica &amp; Pós-Venda Local
+                  <ShinyText text="Entrega Técnica & Pós-Venda Local" />
                 </span>
                 <h2 className="moto-name" style={{ margin: 0 }}>
                   Saiu da loja revisada e com oficina própria
@@ -60,31 +62,33 @@ export function MotosPage() {
             </div>
 
             <div className="motos-grid">
-              {motos.map((moto) => (
-                <TiltedCard key={moto.id}>
-                  <div>
-                    <div className="moto-top">
-                      <span className="mono-pill">{moto.category}</span>
-                      <span className="moto-cc">{moto.cc}</span>
+              {motos.map((moto, index) => (
+                <AnimatedContent key={moto.id} delayMs={index * 70}>
+                  <TiltedCard>
+                    <div>
+                      <div className="moto-top">
+                        <span className="mono-pill">{moto.category}</span>
+                        <span className="moto-cc">{moto.cc}</span>
+                      </div>
+                      <h2 className="moto-name">{moto.name}</h2>
+                      <p className="muted-copy">{moto.highlight}</p>
+                      <ul className="spec-list">
+                        {moto.specs.map((spec) => (
+                          <li key={spec}>
+                            <CheckCircle2 size={14} color="#FF5A1F" />
+                            <span>{spec}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <h2 className="moto-name">{moto.name}</h2>
-                    <p className="muted-copy">{moto.highlight}</p>
-                    <ul className="spec-list">
-                      {moto.specs.map((spec) => (
-                        <li key={spec}>
-                          <CheckCircle2 size={14} color="#FF5A1F" />
-                          <span>{spec}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <Link
-                    to={`/agendamento?tipo=Moto+Avelloz&modelo=${encodeURIComponent(moto.name)}`}
-                    className="btn btn-secondary"
-                  >
-                    Cotar {moto.name}
-                  </Link>
-                </TiltedCard>
+                    <Link
+                      to={`/agendamento?tipo=Moto+Avelloz&modelo=${encodeURIComponent(moto.name)}`}
+                      className="btn btn-secondary"
+                    >
+                      Cotar {moto.name}
+                    </Link>
+                  </TiltedCard>
+                </AnimatedContent>
               ))}
             </div>
           </div>

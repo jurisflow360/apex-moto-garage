@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatedContent } from '../components/reactbits/AnimatedContent';
 import { SpotlightCard } from '../components/reactbits/SpotlightCard';
 import { buscarServicos } from '../services/api';
 
@@ -40,22 +41,24 @@ export function OficinaPage() {
 
         {!carregando && !erro && (
           <div className="services-grid">
-            {servicos.map((service) => (
-              <SpotlightCard key={service.id}>
-                <div className="moto-top">
-                  <span className="mono-pill">Tempo médio: {service.duration}</span>
-                  <span className="part-price">{service.price_from}</span>
-                </div>
-                <h2 className="moto-name">{service.title}</h2>
-                <p className="muted-copy">{service.description}</p>
-                <Link
-                  to={`/agendamento?tipo=Revisão+/+Oficina&modelo=${encodeURIComponent(service.title)}`}
-                  className="btn btn-secondary"
-                  style={{ alignSelf: 'flex-start' }}
-                >
-                  Agendar este serviço
-                </Link>
-              </SpotlightCard>
+            {servicos.map((service, index) => (
+              <AnimatedContent key={service.id} delayMs={index * 70}>
+                <SpotlightCard>
+                  <div className="moto-top">
+                    <span className="mono-pill">Tempo médio: {service.duration}</span>
+                    <span className="part-price">{service.price_from}</span>
+                  </div>
+                  <h2 className="moto-name">{service.title}</h2>
+                  <p className="muted-copy">{service.description}</p>
+                  <Link
+                    to={`/agendamento?tipo=Revisão+/+Oficina&modelo=${encodeURIComponent(service.title)}`}
+                    className="btn btn-secondary"
+                    style={{ alignSelf: 'flex-start' }}
+                  >
+                    Agendar este serviço
+                  </Link>
+                </SpotlightCard>
+              </AnimatedContent>
             ))}
           </div>
         )}

@@ -930,3 +930,90 @@ textarea {
   background: var(--bg-surface);
   color: var(--text-muted);
 }
+
+/* React Bits ShinyText, StarBorder & AnimatedContent */
+.rb-shiny-text {
+  background: linear-gradient(
+    110deg,
+    #ffb703 0%,
+    #ff6a00 30%,
+    #fff4dc 50%,
+    #ff6a00 70%,
+    #ffb703 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rb-shine 4.5s linear infinite;
+}
+
+@keyframes rb-shine {
+  to {
+    background-position: -220% center;
+  }
+}
+
+.rb-star-border {
+  position: relative;
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 90, 31, 0.25);
+}
+
+.rb-star-glow {
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #ff4500 45deg,
+    #fff4dc 70deg,
+    #ff8c1a 95deg,
+    transparent 140deg
+  );
+  animation: rb-star-spin 3.8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rb-star-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rb-star-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
+}
+
+.rb-animated-content {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 460ms ease, transform 460ms ease;
+}
+
+.rb-animated-content.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-media-ember {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 42px rgba(255, 78, 0, 0.18);
+  border-color: rgba(255, 110, 35, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-shiny-text,
+  .rb-star-glow {
+    animation: none;
+  }
+  .rb-animated-content {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

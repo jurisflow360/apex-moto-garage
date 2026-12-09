@@ -31,8 +31,9 @@ export function SobrePage() {
             Sobre a {SITE_CONFIG.brandName}
           </h1>
           <p className="muted-copy">
-            Projeto acadêmico desenvolvido em dupla para a disciplina Construção de Sites II,
-            unindo React, React Router DOM, Axios, FastAPI e efeitos visuais do React Bits.
+            Projeto acadêmico desenvolvido em dupla por <strong>Pedro Henrique &amp; Samuel Nascimento</strong>{' '}
+            para a disciplina Construção de Sites II, unindo React, React Router DOM, Axios, FastAPI e
+            efeitos visuais do React Bits.
           </p>
           <div className="info-row">
             <MapPin size={18} color="#FF5A1F" />

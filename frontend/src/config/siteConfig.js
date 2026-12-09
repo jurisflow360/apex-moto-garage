@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   brandName: 'Apex Moto Garage',
   brandTagline: 'Peças • Oficina • Revenda Avelloz',
-  dupla: 'Pedro Henrique & Integrante 2 (Construção de Sites II)',
+  dupla: 'Pedro Henrique & Samuel Nascimento',
   cityRegion: 'Sua Cidade • Região Metropolitana',
   addressLine: 'Av. Principal dos Motociclistas, 1420 — Centro',
   openingHours: 'Seg a Sex: 08h às 18h • Sáb: 08h às 13h',

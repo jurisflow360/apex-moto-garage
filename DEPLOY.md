@@ -29,6 +29,13 @@ Este repositório (`apex-moto-garage`) é **100% isolado** de `projeto-x`.
    - **Build output directory:** `dist`
 4. Clique em **Save and Deploy**.
 
-## 3. Personalização Antes de Apresentar ao Dono da Loja
-Edite apenas o arquivo `frontend/src/config/siteConfig.ts` para alterar:
-- Nome comercial (`brandName`), cidade/endereço, horário e número real de WhatsApp (`whatsappNumber` e `whatsappDisplay`).
+## 3. Como Alterar o Nome da URL na Cloudflare (`workers.dev`)
+1. A parte inicial da URL (`apex-moto-garage-web`) vem da propriedade `"name"` em `frontend/cloudflare.config.ts`.
+2. Para mudar para `https://apex-moto-garage.jurisflow360.workers.dev` ou `https://destak.jurisflow360.workers.dev`:
+   - Edite `"name": "apex-moto-garage"` (ou `"destak"`) em `frontend/cloudflare.config.ts`.
+   - Rode `cd frontend` e `npm run deploy`.
+3. A parte `.jurisflow360` é o subdomínio da conta na Cloudflare (`Workers & Pages -> Overview -> Subdomain`). Para usar um domínio próprio sem `.workers.dev` (ex.: `destakmotopecas.com.br`), adicione um **Custom Domain** no Worker dentro do painel da Cloudflare.
+
+## 4. Personalização Antes de Apresentar ao Dono da Loja
+Edite apenas o arquivo `frontend/src/config/siteConfig.js` para alterar:
+- Nome comercial (`brandName`), dupla (`dupla`), cidade/endereço, horário e número real de WhatsApp (`whatsappNumber`).

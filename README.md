@@ -1,6 +1,6 @@
 # Apex Moto Garage — React, React Router, Axios & FastAPI
 
-Aplicação web desenvolvida **em dupla** (Avaliação 2B — Construção de Sites II) para loja de moto peças, oficina especializada e revenda de motos **Avelloz**, com interface moderna, código enxuto em JavaScript/JSX e backend simples em Python **FastAPI**.
+Aplicação web desenvolvida **em dupla** por **Pedro Henrique & Samuel Nascimento** (Avaliação 2B — Construção de Sites II) para loja de moto peças, oficina especializada e revenda de motos **Avelloz**, com interface moderna, código enxuto em JavaScript/JSX e backend simples em Python **FastAPI**.
 
 - **Site publicado na Cloudflare**: https://apex-moto-garage-web.jurisflow360.workers.dev
 - **Repositório GitHub**: https://github.com/jurisflow360/apex-moto-garage
@@ -66,6 +66,12 @@ Para unir código didático com acabamento visual profissional de alto impacto, 
    - Anima os contadores numéricos da oficina (`1.200+`, `4.500+`, `20 min`, `100%`) quando entram na tela via `IntersectionObserver`.
 6. **`MarqueeLoop`** — `src/components/reactbits/MarqueeLoop.jsx`
    - Faixa contínua infinita exibindo marcas atendidas (Avelloz, Motul, Pirelli, DID, NGK, etc.).
+7. **`ShinyText`** — `src/components/reactbits/ShinyText.jsx`
+   - Aplica um feixe de brilho metálico/ígneo deslizante (`background-clip: text`) nos selos de destaque da página inicial e da vitrine Avelloz.
+8. **`StarBorder`** — `src/components/reactbits/StarBorder.jsx`
+   - Cria uma borda orbital luminosa em gradiente cônico com tom de brasa ao redor do botão principal de agendamento no Hero.
+9. **`AnimatedContent`** — `src/components/reactbits/AnimatedContent.jsx`
+   - Anima a entrada dos cards ao entrar na tela com `IntersectionObserver`, respeitando `prefers-reduced-motion`.
 
 ---
 
