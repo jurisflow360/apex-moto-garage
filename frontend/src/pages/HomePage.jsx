@@ -16,8 +16,8 @@ export function HomePage() {
       <section className="hero-section hero-with-molten">
         <div className="hero-molten-bg" aria-hidden="true">
           <MoltenMetal
-            colors={['#FF2E00', '#FF6A00', '#FFB703']}
-            coreColor="#FFF6E5"
+            colors={['#7A0010', '#D91424', '#FF5C6C']}
+            coreColor="#FFEDEB"
             colorMode="ember"
             speed={0.48}
             scale={3.6}
@@ -52,14 +52,14 @@ export function HomePage() {
                   Agendar Revisão
                 </Link>
               </StarBorder>
-              <Link to="/avelloz" className="btn btn-secondary">
+              <Link to="/avelloz" className="btn btn-avelloz">
                 <Bike size={18} />
                 Ver Linha Avelloz
               </Link>
             </div>
             <div className="hero-meta">
-              <span><MapPin size={16} color="#FF5A1F" /> {SITE_CONFIG.cityRegion}</span>
-              <span><Clock size={16} color="#FF5A1F" /> {SITE_CONFIG.openingHours}</span>
+              <span><MapPin size={16} color="#A4ACB8" /> {SITE_CONFIG.cityRegion}</span>
+              <span><Clock size={16} color="#A4ACB8" /> {SITE_CONFIG.openingHours}</span>
             </div>
           </div>
 
@@ -92,10 +92,10 @@ export function HomePage() {
         <div className="container hub-grid">
           <AnimatedContent delayMs={0}>
             <SpotlightCard>
-              <span className="mono-pill">01 • Revenda Autorizada</span>
+              <span className="mono-pill avelloz-pill">01 • Revenda Autorizada</span>
               <h2 className="moto-name">Linha Avelloz 0km</h2>
               <p className="muted-copy">Conheça AZ1 50cc, AZ125 Alfa, AZ160 Xtreme e AZ170 Bravo.</p>
-              <Link to="/avelloz" className="btn btn-secondary">Explorar Vitrine</Link>
+              <Link to="/avelloz" className="btn btn-avelloz">Explorar Vitrine</Link>
             </SpotlightCard>
           </AnimatedContent>
           <AnimatedContent delayMs={90}>

@@ -20,4 +20,5 @@ frontend/.cloudflare/
 Thumbs.db
 *.pdf
 *.zip
+/paleta_*.html
 .vscode/

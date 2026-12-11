@@ -1,26 +1,19 @@
-# DESIGN.md — Apex Moto Garage
+# DESIGN.md — Apex Moto Garage (Paleta Oficial V2)
 
 ## Atmosphere
-- **Density**: 5/10 (equilibrado entre vitrine editorial e catálogo técnico)
-- **Variance**: 7/10 (hero assimétrico, bento grid de serviços, cartões 3D na vitrine Avelloz)
-- **Motion**: 6/10 (microinterações GPU via `transform`/`opacity` estilo React Bits, respeitando `prefers-reduced-motion`)
+- **Identidade**: Carbono, Aço Escovado & Vermelho Racing + Avelloz Blue.
+- **Tema Dual**: Tema Escuro (`#111318` / `#0C0E13`) na Home, Oficina, Avelloz, Agendamento e Sobre; **Tema Claro** (`#F9F9FF` / `#EDEDF4`) dedicado ao Catálogo de Peças (`/pecas`).
 
-## Calibrated Color Palette
-- **Asphalt Base (`--bg-base`)**: `#0B0D10` — Fundo principal (sem `#000000` puro).
-- **Carbon Surface (`--bg-surface`)**: `#13171E` — Cards, formulários e seções alternadas.
-- **Elevated Steel (`--bg-elevated`)**: `#1A202A` — Hover states e badges técnicos.
-- **Ignition Orange (`--accent`)**: `#FF5A1F` — Único acento vibrante para CTAs, indicadores de status e destaques.
-- **Bone White (`--text-primary`)**: `#F4F5F7` — Títulos e leitura principal (contraste > 14:1 sobre `#0B0D10`).
-- **Titanium Gray (`--text-muted`)**: `#9CA4B2` — Subtítulos e descrições secundárias.
-- **Hairline Border (`--border-subtle`)**: `rgba(255, 255, 255, 0.09)` — Divisórias limpas.
+## Paleta Oficial (`paleta_moderna_apex_moto_garage.html`)
+- **Crimson Racing (`--accent`)**: `#D91424` — Marca, destaques e CTAs principais (`#FFEDEB` para texto).
+- **Red Action AA (`--accent-hover`)**: `#AE0017` — Hover de botões com contraste AA.
+- **Carbon Dark (`--bg-base` / `--bg-surface`)**: `#0C0E13` / `#111318` — Fundos principais.
+- **Card Escuro (`--bg-card` / `--bg-elevated`)**: `#1E2025` / `#1A1B21` — Cartões e superfícies.
+- **Brushed Steel (`--steel` / `--steel-secondary`)**: `#A4ACB8` / `#BFC7D4` — Aço escovado, ícones e chips.
+- **Avelloz Blue (`--avelloz`)**: `#0073AF` (`#93CCFF` texto, `rgba(0, 115, 175, 0.20)` fundo) — Linha 0km Avelloz.
+- **Tema Claro `/pecas`**: Fundo `#F9F9FF`, card `#EDEDF4`, texto `#1A1B21` / `#5D5E64`, chip `#D8E0EE` (`#575F6A`).
 
 ## Typography
-- **Display**: `Chakra Petch` (600/700, tracking apertado, identidade automotiva/técnica).
-- **Body**: `Plus Jakarta Sans` (400/500/600, base 16px, line-height 1.55).
-- **Technical Specs / Prices**: `JetBrains Mono` (500/600, cilindrada, códigos e valores).
-
-## Rules & Anti-Patterns
-- Sem ícones por emoji na UI (usar exclusivamente ícones SVG `lucide-react`).
-- Alvos de toque mínimos de `44px` em botões e filtros.
-- Zero overflow horizontal em `375px`, `768px`, `1024px`, `1440px`.
-- Sem gradientes roxo/azul genéricos ou setas saltitantes de "scroll down".
+- **Display**: `Space Grotesk` (600/700).
+- **Body**: `Inter` (400/500/600/700).
+- **Technical Specs / Prices**: `JetBrains Mono` (500/600).

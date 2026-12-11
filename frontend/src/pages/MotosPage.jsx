@@ -49,7 +49,7 @@ export function MotosPage() {
             <div className="showroom-feature-box">
               <img src={SITE_CONFIG.showroomImage} alt="Moto urbana Avelloz em destaque" />
               <div className="showroom-feature-body">
-                <span className="mono-pill" style={{ alignSelf: 'flex-start' }}>
+                <span className="mono-pill avelloz-pill" style={{ alignSelf: 'flex-start' }}>
                   <ShinyText text="Entrega Técnica & Pós-Venda Local" />
                 </span>
                 <h2 className="moto-name" style={{ margin: 0 }}>
@@ -67,7 +67,7 @@ export function MotosPage() {
                   <TiltedCard>
                     <div>
                       <div className="moto-top">
-                        <span className="mono-pill">{moto.category}</span>
+                        <span className="mono-pill avelloz-pill">{moto.category}</span>
                         <span className="moto-cc">{moto.cc}</span>
                       </div>
                       <h2 className="moto-name">{moto.name}</h2>
@@ -75,7 +75,7 @@ export function MotosPage() {
                       <ul className="spec-list">
                         {moto.specs.map((spec) => (
                           <li key={spec}>
-                            <CheckCircle2 size={14} color="#FF5A1F" />
+                            <CheckCircle2 size={14} color="#0073AF" />
                             <span>{spec}</span>
                           </li>
                         ))}
@@ -83,7 +83,7 @@ export function MotosPage() {
                     </div>
                     <Link
                       to={`/agendamento?tipo=Moto+Avelloz&modelo=${encodeURIComponent(moto.name)}`}
-                      className="btn btn-secondary"
+                      className="btn btn-avelloz"
                     >
                       Cotar {moto.name}
                     </Link>

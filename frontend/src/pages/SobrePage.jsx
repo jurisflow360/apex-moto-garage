@@ -36,15 +36,15 @@ export function SobrePage() {
             efeitos visuais do React Bits.
           </p>
           <div className="info-row">
-            <MapPin size={18} color="#FF5A1F" />
+            <MapPin size={18} color="#A4ACB8" />
             <span>{SITE_CONFIG.addressLine}</span>
           </div>
           <div className="info-row">
-            <Clock size={18} color="#FF5A1F" />
+            <Clock size={18} color="#A4ACB8" />
             <span>{SITE_CONFIG.openingHours}</span>
           </div>
           <div className="info-row">
-            <ShieldCheck size={18} color="#FF5A1F" />
+            <ShieldCheck size={18} color="#D91424" />
             <span>Peças com garantia de procedência, orçamento transparente e respeito à LGPD.</span>
           </div>
         </div>
