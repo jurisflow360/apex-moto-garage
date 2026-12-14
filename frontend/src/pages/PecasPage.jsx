@@ -37,7 +37,7 @@ export function PecasPage() {
   });
 
   return (
-    <section className="section pecas-light-theme">
+    <section className="section">
       <div className="container">
         <div className="section-header">
           <div>

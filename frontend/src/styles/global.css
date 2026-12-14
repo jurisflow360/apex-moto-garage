@@ -550,8 +550,8 @@ textarea {
   padding: 0 16px;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--text-muted);
+  background: var(--bg-card);
+  color: var(--steel-secondary);
   cursor: pointer;
   font-size: 0.88rem;
   font-weight: 500;
@@ -591,7 +591,7 @@ textarea {
   min-height: 44px;
   padding: 0 14px 0 40px;
   border-radius: 10px;
-  background: var(--bg-surface);
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
 }
@@ -603,7 +603,7 @@ textarea {
 }
 
 .part-card {
-  background: var(--bg-surface);
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 20px;
@@ -616,7 +616,7 @@ textarea {
 .part-price {
   font-family: var(--font-mono);
   font-size: 0.92rem;
-  color: var(--accent);
+  color: var(--accent-badge-text);
   font-weight: 600;
 }
 
@@ -958,74 +958,46 @@ textarea {
   color: var(--text-muted);
 }
 
-/* Tema Claro exclusivo do Catálogo de Peças */
-.pecas-light-theme {
-  background: #f9f9ff;
-  color: #1a1b21;
+/* Seleção interativa das 4 opções Avelloz */
+.moto-option-card {
+  cursor: pointer;
+  text-align: left;
 }
 
-.pecas-light-theme .section-sub,
-.pecas-light-theme .muted-copy {
-  color: #5d5e64;
+.moto-option-active {
+  border-color: var(--avelloz-text);
+  box-shadow: 0 0 0 1px var(--avelloz-text), 0 14px 34px rgba(0, 115, 175, 0.22);
 }
 
-.pecas-light-theme .pill-btn {
-  background: #ededf4;
-  border-color: #c6c6cd;
-  color: #45474c;
+.moto-selector-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
 }
 
-.pecas-light-theme .pill-btn:hover {
-  border-color: #1a1b21;
-  color: #1a1b21;
+.moto-tab-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--steel-secondary);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 160ms ease;
 }
 
-.pecas-light-theme .pill-btn.active {
-  background: #d91424;
-  border-color: #d91424;
-  color: #ffedeb;
+.moto-tab-btn:hover {
+  border-color: var(--avelloz-border);
+  color: var(--text-primary);
 }
 
-.pecas-light-theme .search-box svg {
-  color: #5d5e64;
-}
-
-.pecas-light-theme .search-input {
-  background: #ffffff;
-  border-color: #c6c6cd;
-  color: #1a1b21;
-}
-
-.pecas-light-theme .part-card {
-  background: #ededf4;
-  border-color: #e2e2e9;
-}
-
-.pecas-light-theme .mono-pill {
-  background: #d8e0ee;
-  border-color: #c6c6cd;
-  color: #575f6a;
-}
-
-.pecas-light-theme .part-price {
-  color: #ae0017;
-}
-
-.pecas-light-theme .btn-secondary {
-  background: #ffffff;
-  border-color: #c6c6cd;
-  color: #1a1b21;
-}
-
-.pecas-light-theme .btn-secondary:hover {
-  background: #d8e0ee;
-  border-color: #ae0017;
-}
-
-.pecas-light-theme .loading-box {
-  background: #ededf4;
-  border-color: #c6c6cd;
-  color: #5d5e64;
+.moto-tab-btn.active {
+  background: var(--avelloz-soft);
+  border-color: var(--avelloz-text);
+  color: var(--avelloz-text);
 }
 
 /* React Bits ShinyText, StarBorder & AnimatedContent (Crimson + Steel) */
