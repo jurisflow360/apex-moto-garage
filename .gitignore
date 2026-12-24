@@ -22,3 +22,6 @@ Thumbs.db
 *.zip
 /paleta_*.html
 .vscode/
+
+DEPLOY.md
+DESIGN.md
